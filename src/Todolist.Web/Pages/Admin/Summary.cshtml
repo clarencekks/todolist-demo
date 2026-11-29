@@ -1,0 +1,12 @@
+@page
+@model Todolist.Web.Pages.Admin.SummaryModel
+@{
+    ViewData["Title"] = "管理概況";
+}
+
+<header class="page-heading"><p class="eyebrow">管理</p><h1>管理概況</h1><p>查看平台使用情況的彙總資訊。</p></header>
+<section class="summary-grid" aria-label="平台彙總數據">
+    <article class="summary-card"><p>會員數</p><strong>@Model.Summary.MemberCount</strong></article>
+    <article class="summary-card"><p>待辦數</p><strong>@Model.Summary.PendingCount</strong></article>
+    <article class="summary-card"><p>已完成數</p><strong>@Model.Summary.CompletedCount</strong></article>
+</section>

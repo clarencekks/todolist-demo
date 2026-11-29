@@ -1,8 +1,8 @@
 # Quickstart validation: 待辦清單應用程式
 
-This is the run and validation guide for the planned implementation. No
-application code or .NET SDK is currently present in this workspace, so these
-commands become runnable after `$speckit-implement` creates the projects.
+This guide validates the ASP.NET Core 10 implementation. The local SDK is at
+`.tools/dotnet/dotnet.exe` in this workspace; use `dotnet` instead when it is on
+your PATH.
 
 ## Prerequisites
 
@@ -28,11 +28,12 @@ dotnet test
 dotnet run --project src/Todolist.Web
 ```
 
-The implementation must document the HTTPS URL printed by `dotnet run`.
-The planned `--seed-admin` command must interactively request the admin email
-and hidden password, create an Admin account, and never expose a public
-admin-registration route. The `dotnet` command is unavailable in the current
-environment, so no build or test has been run for this plan.
+Use `dotnet run --project src/Todolist.Web --launch-profile https` to serve
+`https://localhost:7284` (and redirect `http://localhost:5263`). The
+`--seed-admin` command requests an email and hidden password and creates an
+Admin account without a public admin-registration route. It applies pending
+migrations before creating the account. Do not enter credentials in shell
+arguments or redirect the prompt to a log.
 
 ## Manual end-to-end scenarios
 

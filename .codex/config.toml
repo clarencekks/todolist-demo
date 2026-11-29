@@ -11,3 +11,10 @@ sandbox_mode = "workspace-write"
 
 # Allow cached web searches if needed during planning
 web_search = "cached"
+
+# Browser automation through the official Playwright MCP server.
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120

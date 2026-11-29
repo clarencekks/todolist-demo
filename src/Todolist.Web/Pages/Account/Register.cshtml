@@ -1,0 +1,17 @@
+@page
+@model Todolist.Web.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "註冊";
+}
+<section class="account-page">
+<header class="page-heading"><p class="eyebrow">開始使用</p><h1>建立會員帳號</h1><p>建立帳號以整理你的個人待辦事項。</p></header>
+<form method="post" class="card account-card">
+    <partial name="_ValidationSummary" />
+    <label asp-for="Input.Email">電子郵件</label>
+    <input asp-for="Input.Email" autocomplete="email" />
+    <label asp-for="Input.Password">密碼（至少 8 個字元）</label>
+    <input asp-for="Input.Password" autocomplete="new-password" />
+    <div class="actions"><button type="submit">註冊</button></div>
+</form>
+<p class="account-switch">已有帳號？<a href="/Account/Login">前往登入</a></p>
+</section>

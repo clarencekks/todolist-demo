@@ -1,0 +1,94 @@
+@page "/Tasks"
+@model Todolist.Web.Pages.Tasks.IndexModel
+@{
+    ViewData["Title"] = "我的事項";
+}
+<div class="page-heading task-page-heading">
+    <div>
+        <p class="eyebrow">MY WORKSPACE</p>
+        <h1>我的待辦事項</h1>
+        <p class="page-description">把想完成的事整理好，一次專注一件。</p>
+    </div>
+</div>
+<nav class="task-filters" aria-label="狀態篩選">
+    <a class="filter-link @(Model.StatusFilter == "pending" ? "is-active" : "")" href="/Tasks?status=pending" aria-current="@(Model.StatusFilter == "pending" ? "page" : null)">待完成</a>
+    <a class="filter-link @(Model.StatusFilter == "completed" ? "is-active" : "")" href="/Tasks?status=completed" aria-current="@(Model.StatusFilter == "completed" ? "page" : null)">已完成</a>
+    <a class="filter-link @(Model.StatusFilter == "all" ? "is-active" : "")" href="/Tasks?status=all" aria-current="@(Model.StatusFilter == "all" ? "page" : null)">全部</a>
+</nav>
+<form method="post" class="card task-create-card">
+    <div class="section-heading">
+        <div>
+            <h2>新增事項</h2>
+            <p>先寫下要完成的內容，其他資訊可以稍後補上。</p>
+        </div>
+        <span class="section-mark" aria-hidden="true">+</span>
+    </div>
+    <partial name="_ValidationSummary" />
+    <div class="task-create-fields">
+        <div class="field-group">
+            <label asp-for="Input.Title">標題</label>
+            <input asp-for="Input.Title" placeholder="例如：準備週會簡報" />
+        </div>
+        <div class="field-group">
+            <label asp-for="Input.Notes">備註 <span class="optional-label">選填</span></label>
+            <textarea asp-for="Input.Notes" rows="2" placeholder="補充任何有幫助的細節"></textarea>
+        </div>
+        <div class="field-group due-date-field">
+            <label asp-for="Input.DueDate">到期日 <span class="optional-label">選填</span></label>
+            <input asp-for="Input.DueDate" type="date" />
+        </div>
+        <div class="create-action"><button type="submit"><span aria-hidden="true">+</span> 新增事項</button></div>
+    </div>
+</form>
+@if (Model.Items.Count == 0)
+{
+    <section class="card empty-state" aria-live="polite">
+        <span class="empty-state-mark" aria-hidden="true">✓</span>
+        <h2>@(Model.StatusFilter == "completed" ? "還沒有完成的事項" : "目前沒有待辦事項")</h2>
+        <p>@(Model.StatusFilter == "completed" ? "完成事項後，會在這裡查看進度。" : "新增第一個事項，開始整理今天的安排。")</p>
+    </section>
+}
+else
+{
+    <section class="card task-list-card" aria-labelledby="task-list-heading">
+        <div class="section-heading list-heading">
+            <div><h2 id="task-list-heading">事項清單</h2><p>@Model.Items.Count 項事項</p></div>
+        </div>
+        <div class="task-table-wrap">
+        <table class="task-table">
+            <thead><tr><th scope="col">事項</th><th scope="col">狀態</th><th scope="col">到期日</th><th scope="col">操作</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td class="task-title-cell" data-label="事項"><span>@item.Title</span></td>
+                    <td data-label="狀態"><span class="status-badge @(item.Status == Todolist.Web.Domain.TodoStatus.Pending ? "status-pending" : "status-completed")">@(item.Status == Todolist.Web.Domain.TodoStatus.Pending ? "待完成" : "已完成")</span></td>
+                    <td class="task-date-cell" data-label="到期日">@(item.DueDate?.ToString("yyyy-MM-dd") ?? "—")</td>
+                    <td class="task-action-cell" data-label="操作">
+                        <div class="actions task-actions">
+                            <a class="table-action" href="/Tasks/Edit/@item.Id">編輯</a>
+                            @if (item.Status == Todolist.Web.Domain.TodoStatus.Pending)
+                            {
+                                <form method="post" asp-page-handler="Complete" asp-route-id="@item.Id" class="inline-form">
+                                    <button class="button-secondary" type="submit">完成</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form method="post" asp-page-handler="Reopen" asp-route-id="@item.Id" class="inline-form">
+                                    <button class="button-secondary" type="submit">恢復</button>
+                                </form>
+                            }
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id" class="inline-form"
+                                  onsubmit="return confirm('確定刪除此事項？');">
+                                <button class="button-danger" type="submit">刪除</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        </div>
+    </section>
+}

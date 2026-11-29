@@ -1,0 +1,72 @@
+@{
+    var currentPath = Context.Request.Path;
+    var isHome = currentPath == "/";
+    var isTasks = currentPath.StartsWithSegments("/Tasks");
+    var isAdmin = currentPath.StartsWithSegments("/Admin");
+    var isLogin = currentPath.StartsWithSegments("/Account/Login");
+    var isRegister = currentPath.StartsWithSegments("/Account/Register");
+    var isLogout = currentPath.StartsWithSegments("/Account/Logout");
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isAdminUser = User.IsInRole("Admin");
+}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <title>@ViewData["Title"] · 待辦清單</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="app-toolbar">
+        <a class="brand" href="/" aria-label="待辦清單首頁">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span class="brand-copy"><strong>待辦清單</strong><small>工作空間</small></span>
+        </a>
+        <div class="toolbar-context">個人工作區</div>
+        <nav class="account-actions" aria-label="帳戶操作">
+            @if (isAuthenticated)
+            {
+                <a class="account-link @(isLogout ? "is-active" : "")" href="/Account/Logout" aria-current="@(isLogout ? "page" : null)">登出</a>
+            }
+            else
+            {
+                <a class="account-link @(isLogin ? "is-active" : "")" href="/Account/Login" aria-current="@(isLogin ? "page" : null)">登入</a>
+                <a class="account-primary @(isRegister ? "is-active" : "")" href="/Account/Register" aria-current="@(isRegister ? "page" : null)">建立帳號</a>
+            }
+        </nav>
+    </header>
+    <div class="app-layout">
+        <aside class="app-sidebar" aria-label="應用程式導覽">
+            <p class="sidebar-heading">工作區</p>
+            <nav class="primary-navigation" aria-label="主要導覽">
+                <a class="sidebar-link @(isHome ? "is-active" : "")" href="/" aria-current="@(isHome ? "page" : null)">
+                    <span class="nav-icon nav-icon-home" aria-hidden="true"></span><span>首頁</span>
+                </a>
+                @if (User.IsInRole("Member"))
+                {
+                    <a class="sidebar-link @(isTasks ? "is-active" : "")" href="/Tasks" aria-current="@(isTasks ? "page" : null)">
+                        <span class="nav-icon nav-icon-tasks" aria-hidden="true"></span><span>我的事項</span>
+                    </a>
+                }
+                @if (isAdminUser)
+                {
+                    <a class="sidebar-link @(isAdmin ? "is-active" : "")" href="/Admin/Summary" aria-current="@(isAdmin ? "page" : null)">
+                        <span class="nav-icon nav-icon-summary" aria-hidden="true"></span><span>管理概況</span>
+                    </a>
+                }
+            </nav>
+            <div class="sidebar-note">
+                <span class="sidebar-note-mark" aria-hidden="true">✓</span>
+                <p>一步一步，完成重要的事。</p>
+            </div>
+        </aside>
+        <main class="container" id="main-content" tabindex="-1">
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="site-footer">Todolist Demo <span>簡單整理每天的進度</span></footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

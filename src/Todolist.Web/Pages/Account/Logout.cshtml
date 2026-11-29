@@ -1,0 +1,12 @@
+@page
+@model Todolist.Web.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "登出";
+}
+<section class="account-page">
+<header class="page-heading"><p class="eyebrow">帳戶</p><h1>登出</h1><p>結束這次的工作階段。</p></header>
+<form method="post" class="card account-card logout-card">
+    <p>確定要登出嗎？</p>
+    <div class="actions"><button type="submit">登出</button><a class="button button-secondary" href="/Tasks">返回事項</a></div>
+</form>
+</section>

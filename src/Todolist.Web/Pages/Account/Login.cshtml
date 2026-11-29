@@ -1,0 +1,21 @@
+@page
+@model Todolist.Web.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "登入";
+}
+<section class="account-page">
+<header class="page-heading"><p class="eyebrow">歡迎回來</p><h1>登入</h1><p>登入後繼續管理你的待辦事項。</p></header>
+@if (Model.Expired)
+{
+    <p class="notice notice-warning" role="alert">登入已到期，請重新登入。</p>
+}
+<form method="post" class="card account-card">
+    <partial name="_ValidationSummary" />
+    <label asp-for="Input.Email">電子郵件</label>
+    <input asp-for="Input.Email" autocomplete="email" />
+    <label asp-for="Input.Password">密碼</label>
+    <input asp-for="Input.Password" autocomplete="current-password" />
+    <div class="actions"><button type="submit">登入</button></div>
+</form>
+<p class="account-switch">還沒有帳號？<a href="/Account/Register">立即註冊</a></p>
+</section>

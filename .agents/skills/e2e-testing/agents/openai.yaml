@@ -1,0 +1,7 @@
+interface:
+  display_name: "E2E Testing"
+  short_description: "Run documented E2E cases with Playwright screenshots"
+  default_prompt: "Use $e2e-testing to run the changed feature E2E cases and save screenshots."
+
+policy:
+  allow_implicit_invocation: true
