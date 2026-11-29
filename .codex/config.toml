@@ -1,0 +1,13 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+# Default model for this project (adjust to your preferred model)
+model = "gpt-5.4"
+
+# Ask before running shell commands, or use "never" for full autonomy
+approval_policy = "on-request"
+
+# Allow Codex to edit files inside your project folder
+sandbox_mode = "workspace-write"
+
+# Allow cached web searches if needed during planning
+web_search = "cached"
