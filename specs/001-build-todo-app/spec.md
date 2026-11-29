@@ -1,6 +1,6 @@
 ﻿# Feature Specification: 待辦清單應用程式
 
-**Feature Branch**: 未建立（目前目錄不是 Git 儲存庫）
+**Feature Branch**: `main`（目前分支；本功能目錄為 `specs/001-build-todo-app`）
 
 **Created**: 2026-11-29
 
