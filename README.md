@@ -7,6 +7,10 @@ own tasks. Administrators see aggregate counts only. The
 [specification](specs/001-build-todo-app/spec.md),
 [plan](specs/001-build-todo-app/plan.md), and
 [tasks](specs/001-build-todo-app/tasks.md) explain the design and validation rules.
+The [system architecture, Mermaid diagrams, and technology stack](docs/architecture.md)
+describe the running components and declared libraries.
+The bilingual [development technical user manual](docs/development-user-manual.md)
+explains the Spec Kit workflow, Codex skills, Playwright MCP, and E2E practices.
 
 ## Project rules
 
